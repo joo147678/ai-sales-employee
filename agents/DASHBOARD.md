@@ -1,6 +1,6 @@
 # Dashboard protocol (Mohamed, 2026-11-27)
 
-Mohamed follows everything and decides from the **Sales Desk dashboard**: https://claude.ai/artifact/XzXqpjGgx7bYMYSR3RM5JH
+Mohamed follows everything and decides from the **Solo Lab OS dashboard**: https://claude.ai/artifact/NrMdfWKx2Ev98axXckNvpu (Sales Desk = `#sales-today`, `#sales-send`, `#sales-approve`, `#sales-leads`). Use THIS link in every push notification and email (it replaces the older Sales Desk link https://claude.ai/artifact/XzXqpjGgx7bYMYSR3RM5JH, which still works but is no longer the main one).
 It reads and writes the Google Sheet "Prospects Database" (1QNvVMQB_6CfiPJluHBVw9pprwGA1laKwPYRsotJUVf8). Every agent keeps these tabs up to date, or the dashboard goes stale.
 
 ## Tabs the dashboard reads
