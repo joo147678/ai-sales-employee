@@ -9,5 +9,10 @@
 | Aser | 81 | A | No-show / friend | Agent 4 | casual chat | Mohamed calls/meets him | 2026-11-22 | OVERDUE (as of 11-24). knows Mohamed |
 | Nermeen Edrees | 104 | B | Contacted | Agent 4 | first msg 11/13 | 3 ready hooks for her Nov 28 workshop | 2026-11-22 | OVERDUE: workshop is 11-28, act by 11-26 |
 | Hamdy Mostafa | 99 | A? | Replied (audit sent 11/13) | Agent 4 | audit PDF 11/13 | verify 'Dr' + 500K, then one light question | 2026-11-25 | added to sheet 11-24 |
-| Mohamed Abo Khalil | 111 | A1 | Approved, first msg drafted | Agent 4 | Q-20261128-02 Ready (IG) 11-28 | Mohamed sends first message (check his LinkedIn first) | 2026-11-29 | cold; FU1 day 3, FU2 day 6 after send |
+| Mohamed Abo Khalil | 111 | A1 | Contacted (Edited & Sent 11-28) | Agent 4 | first msg sent 11-28 | FU1 day 3 (new observation) | 2026-12-01 | FU2 day 6 = 2026-12-04 Fri -> Sat 2026-12-05 |
 | Wealth Advisory | 92 | A1 | Approved, BLOCKED | Agent 4 | none | Mohamed/Agent 1: identify the owner before any draft | n/a | no named decision maker |
+| Samantha Williams | 94 | A1 sec | Approved, first msg Ready | Agent 4 | Q-20261128-03 (IG, English) 11-28 | Mohamed sends | 2026-11-29 | cold |
+| John Mark Fitzpatrick | 95 | A1 sec | Approved, first msg Ready | Agent 4 | Q-20261128-04 (IG, English) 11-28 | Mohamed sends | 2026-11-29 | cold |
+| Khaled Shetewy | 96 | B | Approved, first msg Ready | Agent 4 | Q-20261128-05 (IG) 11-28 | Mohamed sends (verify أستاذ) | 2026-11-29 | cold |
+| Shady Abuyusuf (Britishey) | 113 | B | Approved, first msg Ready | Agent 4 | Q-20261128-06 (company IG) 11-28 | Mohamed sends (verify title/age) | 2026-11-29 | cold |
+| Hasan Sharaf Eldeen (AXIS AI) | 112 | A2 | Approved, NO DRAFT | Agent 4 | none | Chrome look: age, IG/LinkedIn, a real client | 2026-12-02 | gap half-evidenced, no action step |
