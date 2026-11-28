@@ -48,7 +48,7 @@ Mohamed works from the Sales Desk dashboard (https://claude.ai/artifact/XzXqpjGg
 
 ## Source of truth
 - Pipeline data: Google Sheet "Prospects Database" (PLAYBOOK §2).
-- Rules and context: this folder `D:\ai sales employee` + GitHub `joo147678/ai-sales-employee`.
+- Rules and context: this folder `D:\Solo Lab OS\ai sales employee` + GitHub `joo147678/ai-sales-employee`.
 - Nothing is sent by any agent. Mohamed sends.
 
 ## Still open
