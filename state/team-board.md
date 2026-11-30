@@ -16,3 +16,4 @@
 | Khaled Shetewy | 96 | B | Approved, first msg Ready | Agent 4 | Q-20261128-05 (IG) 11-28 | Mohamed sends (verify أستاذ) | 2026-11-29 | cold |
 | Shady Abuyusuf (Britishey) | 113 | B | Approved, first msg Ready | Agent 4 | Q-20261128-06 (company IG) 11-28 | Mohamed sends (verify title/age) | 2026-11-29 | cold |
 | Hasan Sharaf Eldeen (AXIS AI) | 112 | A2 | Approved, NO DRAFT | Agent 4 | none | Chrome look: age, IG/LinkedIn, a real client | 2026-12-02 | gap half-evidenced, no action step |
+| Ahmed Osama | 114 | A1 | Approved, first msg Ready | Agent 4 | Q-20261130-01 (IG) 11-30 | Mohamed sends (Audit PDF held until reply) | 2026-12-01 | cold; age unverified so no حضرتك |
