@@ -6,3 +6,4 @@
 2026-11-26 08:45 | from Agent 2 | Shady Abuyusuf / Britishey (sheet row 113) | POSSIBLE FIT B | analyse accounts, quick breakdown | https://britishey.com | DONE 2026-11-26 -> analysis/2026-11-26-shady-abuyusuf-britishey.md
 2026-11-26 09:10 | from Agent 3 | Wealth Advisory (row 92), Abdullah Amer (row 93), Samantha Williams (row 94) | PS1 READY rows without a file in analysis/ | breakdowns written | DONE 2026-11-26 -> analysis/2026-11-26-*.md
 2026-11-26 14:40 | from Agent 3 | John Mark Fitzpatrick (row 95), Khaled Shetewy (row 96) | PS1 READY rows without a file in analysis/ | breakdowns written | DONE 2026-11-26 -> analysis/2026-11-26-john-mark-fitzpatrick.md, analysis/2026-11-26-khaled-shetewy.md
+2026-11-30 03:15 | from Agent 2 | Ahmed Fathy / aa.finance (sheet row 115) | POSSIBLE FIT B | analyse accounts, quick breakdown | https://arabicaccountant.com/ | DONE 2026-11-30 -> analysis/2026-11-30-ahmed-fathy-aa-finance.md
