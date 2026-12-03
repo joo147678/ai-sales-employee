@@ -46,3 +46,15 @@ Write approvals, edits and send confirmations here, or say them in chat. One lin
 - Agent 07 (content ideas from the audit for the follow-up) added to Yassin's repo, commit b6ea4f5.
 - Sales Numbers page (read-only, live from Yassin's CRM tab): https://claude.ai/artifact/BqVgCVoiptKEHntdwoYtsQ (source dashboard/sales-numbers.html). Monthly report: laptop task "monthly-sales-report", 1st of each month 10:00 Cairo, spec routines/monthly-sales-report.md, output reports/monthly/YYYY-MM.md.
 - 3 Dec, with Mohamed's OK: filled Yassin's CRM for the 24 messages sent 30 Nov-1 Dec: channel = WhatsApp, Message # = V6, and 4 status fixes from Yassin's 27 Nov-2 Dec report (2 positive replies, 1 not now, 1 call held = Meeting Done - Not Closed). Sheet now: 24 sent, 9 replies (37.5%), 3 meetings (2 held, 1 booked). Yassin's report says 10 replies: the 10th is not matched to a row. Reply dates for the newly marked replies are unknown and left blank.
+
+## 2026-12-03 — Meeting with Yassin (Fathom, 3 Dec)
+- Yassin's week 27 Nov-3 Dec: 24 sent (7 on 30 Nov, 17 on 1 Dec), 10 replies (~41%), 2 meetings, 0 deals, 100% WhatsApp. Message version V6 (free breakdown offer).
+- Market (Mohamed): Egypt only for now. No outreach to Saudi, UAE, the Gulf or Europe. Go to Saudi only after 3-4 steady Egyptian clients, and then through a referral, an Egyptian working there, or one free pilot for a case study, not through cold outreach.
+- ICP (Mohamed): media buyers stay in, but they are not the only target (they are running out). Add service providers who sell their expertise: online coaches and personal trainers, AI content creators, video editors, dentists and clinics, therapists / mental health, language instructors, life coaches, 1:1 mentors. Their Instagram account counts as their website: a website is not required.
+- Funnel problem: leads go quiet after the price or after we ask for a call. Yassin's change: no call ask in follow-ups; one short question at a time; ask for their notes on the breakdown; send the breakdown with a short message (no extra notes). The lead should ask for the call himself.
+- Sales cycle is 10-15 days. Mohamed gives a decision window of 3-4 days after the proposal.
+- Volume: Yassin plans 40-60 messages a week to keep time for replies. Goal: reply rate 25%+ (Mohamed wants higher), 3 hot deals in December, close 1.
+- From today Yassin logs channel, message version and reply times in the CRM.
+- Lead data: Meta AI reads the Instagram bio but not the videos, so audits can use stale website facts (one lead rejected us for that). Mohamed will fix this in the sales system.
+- Agent 07 (content ideas in the follow-up): Yassin agreed to use it.
+- Working rule (Mohamed): if Yassin disagrees with something, he says so in the meeting. No "yes" without meaning it.
