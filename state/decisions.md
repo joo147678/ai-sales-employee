@@ -44,3 +44,4 @@ Write approvals, edits and send confirmations here, or say them in chat. One lin
 - Monthly prescriptive report here: what happened, numbers, what to improve, what to add to the system.
 - Mohamed told Claude to add 3 columns to Yassin's CRM tab: T "Message #", U "Lead Reply At", V "Our Response At" (done 3 Dec). Claude reads that sheet; any other write needs Mohamed's OK.
 - Agent 07 (content ideas from the audit for the follow-up) added to Yassin's repo, commit b6ea4f5.
+- Sales Numbers page (read-only, live from Yassin's CRM tab): https://claude.ai/artifact/BqVgCVoiptKEHntdwoYtsQ (source dashboard/sales-numbers.html). Monthly report: laptop task "monthly-sales-report", 1st of each month 10:00 Cairo, spec routines/monthly-sales-report.md, output reports/monthly/YYYY-MM.md.

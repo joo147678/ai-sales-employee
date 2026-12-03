@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Builtbyjoo Sales Numbers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
+<style>
+/* Read-only numbers page over Yassin's CRM tab. Builtbyjoo tokens: Board (light) / Black Room (dark). Orange = attention only. */
+:root{--surface:#fff;--raised:#fff;--sunk:#f4f4f4;--ink:#000;--muted:#595959;--line:#d6d6d6;--accent:#ff6600;--on-accent:#000;--accent-ink:#b84a00;
+--good:#1f7a3f;--warn:#8a5a00;--bad:#b3261e;--good-bg:#e6f3ea;--warn-bg:#fbf1dc;--bad-bg:#fbe7e5;--font:"Cairo",system-ui,sans-serif;--r:8px}
+@media (prefers-color-scheme: dark){:root{--surface:#000;--raised:#121212;--sunk:#0a0a0a;--ink:#fff;--muted:#b8b8b8;--line:#3a3a3a;--accent-ink:#ff8a3d;
+--good:#6fd39a;--warn:#f2c46b;--bad:#ff8a80;--good-bg:#0f2a1b;--warn-bg:#2a2210;--bad-bg:#2e1412;color-scheme:dark}}
+*{box-sizing:border-box}
+body{background:var(--surface);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.6;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px 48px}
+header{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);padding:14px 0 10px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.wordmark{font-size:12px;letter-spacing:.25em;color:var(--accent-ink);font-weight:700}
+h1{font-size:1.6rem;line-height:1.15;margin:2px 0 0;font-weight:800}
+h2{font-size:1.15rem;margin:28px 0 4px;font-weight:800}
+.note{color:var(--muted);font-size:13px;margin:0 0 10px}
+.meta{color:var(--muted);font-size:12.5px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button,select{font:600 13.5px var(--font);border-radius:999px;padding:6px 14px;cursor:pointer;border:1px solid var(--line);background:var(--raised);color:var(--ink)}
+button:hover,select:hover{border-color:var(--ink)}
+button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.goal{border:1px solid var(--line);border-radius:var(--r);padding:14px;background:var(--raised)}
+.goal .lbl{color:var(--muted);font-size:13px}
+.goal .val{font-size:2rem;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}
+.goal .tgt{font-size:13px;color:var(--muted)}
+.bar{height:6px;background:var(--sunk);border-radius:999px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink)}
+.goal.ok .bar i{background:var(--good)} .goal.low .bar i{background:var(--accent)}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:0 8px}
+.pill.ok{background:var(--good-bg);color:var(--good)} .pill.low{background:var(--warn-bg);color:var(--warn)} .pill.bad{background:var(--bad-bg);color:var(--bad)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:12.5px;color:var(--muted);font-weight:700;background:var(--sunk)}
+tr:last-child td{border-bottom:0}
+td.num{font-weight:700}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.banner{border:1px solid var(--bad);background:var(--bad-bg);color:var(--bad);border-radius:var(--r);padding:10px 14px;margin-top:14px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.gaps li{margin-bottom:4px}
+.empty{color:var(--muted);padding:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="top">
+    <div><div class="wordmark">BUILTBYJOO · SALES</div><h1>أرقام الأوت ريتش</h1></div>
+    <div class="meta">
+      <label for="period">الفترة</label>
+      <select id="period"></select>
+      <button id="refresh" type="button">تحديث</button>
+      <span id="stamp">بيحمّل…</span>
+    </div>
+  </div>
+</header>
+<div id="banner"></div>
+
+<section>
+  <div class="goals" id="goals"></div>
+  <p class="note" id="goalNote"></p>
+</section>
+
+<section>
+  <h2>تراكمي: اتبعت كام ونسبة الرد</h2>
+  <p class="note">كل سطر بيجمع اللي قبله. نسبة الرد = كل اللي ردّوا (أي رد) من كل اللي اتبعتلهم لحد اليوم ده.</p>
+  <div class="tbl"><table id="cumTbl"></table></div>
+</section>
+
+<section class="grid2">
+  <div><h2>حسب الشريحة</h2><p class="note">مقسّمة من عمود Field. "في الانتظار" = Hold أو Draft لسه ما اتبعتش.</p><div class="tbl"><table id="segTbl"></table></div></div>
+  <div><h2>حسب القناة</h2><p class="note">من عمود Sent From / Platform.</p><div class="tbl"><table id="chTbl"></table></div></div>
+  <div><h2>حسب رقم الرسالة</h2><p class="note">من عمود Message #.</p><div class="tbl"><table id="msgTbl"></table></div></div>
+  <div><h2>حسب السوق</h2><p class="note">من عمود Country.</p><div class="tbl"><table id="mkTbl"></table></div></div>
+</section>
+
+<section>
+  <h2>سرعة ردنا</h2>
+  <p class="note">الوقت بين "Lead Reply At" و"Our Response At".</p>
+  <div class="goals" id="speed"></div>
+</section>
+
+<section>
+  <h2>بيانات ناقصة في الشيت</h2>
+  <ul class="gaps" id="gaps"></ul>
+</section>
+</div>
+
+<script>
+const SHEET="1TpRj4RRyJ3W8kqCAO43Fx0712GT2ts3KpOhDyv0iDTk";
+const RANGE="CRM!A1:V3000";
+const SRV="Google Sheets";
+/* Monthly goals Mohamed set. Add a line per month. */
+const GOALS={"2026-12":{meetings:4,deals:1,replyMin:25,replyMax:30}};
+const MONTHS_AR=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+let MCP=null, ROWS=[];
+const $=id=>document.getElementById(id);
+const cell=(r,i)=>(r&&r[i]!=null?String(r[i]):"").trim();
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+const pct=(a,b)=>b?Math.round(a*1000/b)/10:0;
+
+/* CRM columns (0-based) */
+const C={field:6,lang:7,status:8,sent:9,reply:10,fu1:11,fu2:12,channel:13,country:14,angle:15,msg:19,leadAt:20,ourAt:21};
+
+function dateOf(s){const m=String(s||"").match(/(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2}))?/);if(!m)return null;
+  return {d:`${m[1]}-${m[2]}-${m[3]}`,t:m[4]!=null?Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5]):null}}
+function statusKind(s){s=s.toLowerCase();
+  const k={replied:false,positive:false,meeting:false,met:false,deal:false,queued:false,neg:false};
+  if(/^(hold|draft)$/.test(s)){k.queued=true;return k}
+  if(/positive|negative|objection|question|not interested|not now|price|no-show|meeting|call booked|conversation|audit|won|closed|lost/.test(s))k.replied=true;
+  if(/positive|conversation/.test(s))k.positive=true;
+  if(/negative|not interested|lost/.test(s))k.neg=true;
+  if(/call booked|meeting|no-show|\bwon\b|closed won|deal closed/.test(s))k.meeting=true;
+  if(/meeting done|\bwon\b|closed won|deal closed/.test(s))k.met=true;
+  if((/\bwon\b|closed won|deal closed/.test(s))&&!/not closed/.test(s))k.deal=true;
+  return k}
+function segment(f){f=f.toLowerCase();
+  if(/media ?buy|performance|paid (ads|media)|ads (expert|specialist|consultant)|google ads|meta ads|ميديا|إعلان|اعلان|ad buyer/.test(f))return "Media Buyers & Performance";
+  if(/clinic|dental|doctor|medical|عيادة|طبيب/.test(f))return "عيادات وطب";
+  if(/coach|mentor|trainer|training|nlp|educator|مدرب|كوتش/.test(f))return "Coaches & Trainers";
+  if(/consult|strategist|advisor|مستشار/.test(f))return "Consultants";
+  if(/founder|agency|ceo|مؤسس|وكالة/.test(f))return "Founders & Agencies";
+  if(/market|growth|seo|مسوق|تسويق/.test(f))return "Marketing & Growth";
+  return f?"أخرى":"مش متسجل"}
+
+function parse(values){return values.slice(1).filter(r=>cell(r,0)||cell(r,C.status)).map(r=>{
+  const st=cell(r,C.status), k=statusKind(st), sent=dateOf(cell(r,C.sent)), rep=dateOf(cell(r,C.reply));
+  const leadAt=dateOf(cell(r,C.leadAt)), ourAt=dateOf(cell(r,C.ourAt));
+  return {st,k,sent:sent&&sent.d,reply:rep&&rep.d,replied:k.replied||!!rep||!!(leadAt&&leadAt.t),
+    seg:segment(cell(r,C.field)),channel:cell(r,C.channel)||"مش متسجل",country:cell(r,C.country)||"مش متسجل",
+    msg:cell(r,C.msg)||"مش متسجل",leadAt:leadAt&&leadAt.t,ourAt:ourAt&&ourAt.t,angle:cell(r,C.angle)}})}
+
+function inPeriod(x,p){if(p==="all")return true;const d=x.sent||"";return d.startsWith(p)}
+function monthOfEvent(x){return (x.reply||x.sent||"").slice(0,7)}
+
+function renderGoals(p){const g=$("goals");g.textContent="";
+  const sent=ROWS.filter(x=>x.sent&&inPeriod(x,p)), rep=sent.filter(x=>x.replied);
+  const ev=ROWS.filter(x=>p==="all"||monthOfEvent(x)===p);
+  const meetings=ev.filter(x=>x.k.meeting).length, deals=ev.filter(x=>x.k.deal).length, rate=pct(rep.length,sent.length);
+  const G=GOALS[p];
+  function card(lbl,val,tgtText,frac,state){const c=el("div","goal"+(state?" "+state:""));c.append(el("div","lbl",lbl),el("div","val",val));
+    if(tgtText)c.append(el("div","tgt",tgtText));if(frac!=null){const b=el("div","bar"),i=el("i");i.style.width=Math.min(100,Math.round(frac*100))+"%";b.append(i);c.append(b)}g.append(c)}
+  card("اتبعت",String(sent.length),"إجمالي الرسايل الأولى في الفترة",null);
+  card("نسبة الرد",rate+"%",G?`الهدف ${G.replyMin}–${G.replyMax}% · ${rep.length} رد`:`${rep.length} رد`,G?rate/G.replyMin:null,G?(rate>=G.replyMin?"ok":"low"):"");
+  card("Meetings",String(meetings),G?`الهدف ${G.meetings}`:"",G?meetings/G.meetings:null,G?(meetings>=G.meetings?"ok":"low"):"");
+  card("صفقات اتقفلت",String(deals),G?`الهدف ${G.deals}`:"",G?deals/G.deals:null,G?(deals>=G.deals?"ok":"low"):"");
+  $("goalNote").textContent="الـ Meetings والصفقات بتتحسب حسب حالة الشخص في الشيت (Call Booked، Meeting، No-Show، Won) في الشهر اللي رد فيه أو اتبعتله فيه. الشيت مفيهوش تاريخ للميتنج نفسه."}
+
+function renderCum(p){const t=$("cumTbl");t.textContent="";
+  const sent=ROWS.filter(x=>x.sent&&inPeriod(x,p));
+  const days=[...new Set(sent.map(x=>x.sent))].sort();
+  const head=el("tr");["اليوم","اتبعت اليوم","اتبعت تراكمي","ردود تراكمي","نسبة الرد التراكمية","Meetings تراكمي"].forEach(h=>head.append(el("th","",h)));t.append(head);
+  if(!days.length){const r=el("tr"),d=el("td","empty","مفيش رسايل في الفترة دي");d.colSpan=6;r.append(d);t.append(r);return}
+  let cs=0,cr=0,cm=0;const G=GOALS[p];
+  days.forEach(day=>{const today=sent.filter(x=>x.sent===day);cs+=today.length;cr+=today.filter(x=>x.replied).length;cm+=today.filter(x=>x.k.meeting).length;
+    const rate=pct(cr,cs),r=el("tr");r.append(el("td","",day),el("td","",String(today.length)),el("td","num",String(cs)),el("td","",String(cr)));
+    const rc=el("td","num");rc.append(document.createTextNode(rate+"% "));if(G)rc.append(el("span","pill "+(rate>=G.replyMin?"ok":"low"),rate>=G.replyMin?"في الهدف":"تحت الهدف"));r.append(rc,el("td","",String(cm)));t.append(r)})}
+
+function breakdown(id,key,p,withQueue){const t=$(id);t.textContent="";
+  const all=ROWS.filter(x=>x.sent&&inPeriod(x,p)), groups={};
+  all.forEach(x=>{(groups[x[key]]=groups[x[key]]||[]).push(x)});
+  const queue={};if(withQueue)ROWS.filter(x=>x.k.queued).forEach(x=>{queue[x[key]]=(queue[x[key]]||0)+1});
+  const keys=[...new Set([...Object.keys(groups),...(withQueue?Object.keys(queue):[])])].sort((a,b)=>((groups[b]||[]).length-(groups[a]||[]).length)||((queue[b]||0)-(queue[a]||0)));
+  const head=el("tr");["",'اتبعت',"نسبة من الإجمالي","ردود","نسبة الرد","Meetings"].concat(withQueue?["في الانتظار"]:[]).forEach(h=>head.append(el("th","",h)));t.append(head);
+  if(!keys.length){const r=el("tr"),d=el("td","empty","مفيش بيانات");d.colSpan=7;r.append(d);t.append(r);return}
+  keys.forEach(k=>{const g=groups[k]||[],rp=g.filter(x=>x.replied).length,r=el("tr");
+    r.append(el("td","",k),el("td","num",String(g.length)),el("td","",pct(g.length,all.length)+"%"),el("td","",String(rp)),el("td","num",g.length?pct(rp,g.length)+"%":"—"),el("td","",String(g.filter(x=>x.k.meeting).length)));
+    if(withQueue)r.append(el("td","",String(queue[k]||0)));t.append(r)})}
+
+function renderSpeed(p){const s=$("speed");s.textContent="";
+  const rows=ROWS.filter(x=>inPeriod(x,p)&&x.leadAt&&x.ourAt&&x.ourAt>=x.leadAt).map(x=>(x.ourAt-x.leadAt)/3600000).sort((a,b)=>a-b);
+  const missing=ROWS.filter(x=>inPeriod(x,p)&&x.replied&&!(x.leadAt&&x.ourAt)).length;
+  const fmt=h=>h<1?Math.round(h*60)+" دقيقة":(Math.round(h*10)/10)+" ساعة";
+  function card(lbl,val,sub){const c=el("div","goal");c.append(el("div","lbl",lbl),el("div","val",val));if(sub)c.append(el("div","tgt",sub));s.append(c)}
+  if(!rows.length){card("متوسط سرعة ردنا","—","لسه مفيش ردود متسجل فيها الوقتين");}
+  else{const avg=rows.reduce((a,b)=>a+b,0)/rows.length,med=rows[Math.floor(rows.length/2)];
+    card("متوسط سرعة ردنا",fmt(avg),`على ${rows.length} رد`);card("الوسيط",fmt(med),"نص الردود أسرع من كده");
+    card("رديت في أقل من ساعة",pct(rows.filter(h=>h<=1).length,rows.length)+"%","")}
+  card("ردود من غير وقت متسجل",String(missing),"محتاجة Lead Reply At و Our Response At")}
+
+function renderGaps(){const g=$("gaps");g.textContent="";const sent=ROWS.filter(x=>x.sent),rep=sent.filter(x=>x.replied);
+  const items=[[sent.filter(x=>x.channel==="مش متسجل").length,"رسايل اتبعت من غير قناة (Sent From / Platform)"],
+    [sent.filter(x=>x.msg==="مش متسجل").length,"رسايل اتبعت من غير Message #"],
+    [rep.filter(x=>!x.reply&&!x.leadAt).length,"ردود من غير Reply Date"],
+    [rep.filter(x=>!(x.leadAt&&x.ourAt)).length,"ردود من غير الوقتين (Lead Reply At / Our Response At)"],
+    [sent.filter(x=>!x.angle).length,"رسايل اتبعت من غير Angle Used"]];
+  items.forEach(([n,t])=>{if(n>0){const li=el("li");li.append(el("b","",n+" "),document.createTextNode(t));g.append(li)}});
+  if(!g.children.length)g.append(el("li","","مفيش بيانات ناقصة"))}
+
+function render(){const p=$("period").value;renderGoals(p);renderCum(p);breakdown("segTbl","seg",p,true);breakdown("chTbl","channel",p);breakdown("msgTbl","msg",p);breakdown("mkTbl","country",p);renderSpeed(p);renderGaps()}
+
+function fillPeriods(){const sel=$("period"),cur=sel.value;sel.textContent="";
+  const months=[...new Set(ROWS.map(x=>(x.sent||"").slice(0,7)).filter(Boolean))].sort().reverse();
+  const now=new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Cairo",year:"numeric",month:"2-digit"}).format(new Date()).slice(0,7);
+  if(!months.includes(now))months.unshift(now);
+  months.forEach(m=>{const o=el("option","",MONTHS_AR[+m.slice(5)-1]+" "+m.slice(0,4));o.value=m;sel.append(o)});
+  const a=el("option","","من الأول");a.value="all";sel.append(a);sel.value=cur&&[...sel.options].some(o=>o.value===cur)?cur:now}
+
+const ERR={needs_reauth:"Google Sheets محتاج reconnect من claude.ai ← Settings ← Connectors.",server_not_connected:"ضيف Google Sheets من claude.ai ← Settings ← Connectors.",
+  not_in_manifest:"الصفحة مش مسموح لها تقرا الشيت.",approval_required:"الصفحة محتاجة موافقتك عشان تقرا Google Sheets.",server_unavailable:"Google Sheets مش بيرد دلوقتي. جرّب تاني.",
+  not_granted:"الصفحة مش قادرة توصل للـ connectors هنا. افتحها من claude.ai."};
+function showErr(e){const b=$("banner");b.textContent="";if(!e)return;const d=el("div","banner");d.append(el("span","",ERR[e&&e.code]||("مشكلة في قراية الشيت"+(e&&e.message?": "+e.message:""))));
+  const r=el("button","","حاول تاني");r.type="button";r.addEventListener("click",load);d.append(r);b.append(d)}
+async function load(){$("refresh").disabled=true;$("stamp").textContent="بيحمّل من الشيت…";
+  try{if(!MCP)throw{code:"not_granted"};const r=await MCP.callTool(SRV,"get_values",{spreadsheetId:SHEET,range:RANGE},{cache:false});
+    const p=typeof r.payload==="string"?JSON.parse(r.payload):r.payload;ROWS=parse((p&&p.values)||[]);showErr(null);fillPeriods();render();
+    $("stamp").textContent="آخر تحديث "+new Intl.DateTimeFormat("ar-EG",{timeZone:"Africa/Cairo",hour:"2-digit",minute:"2-digit"}).format(new Date());
+  }catch(e){showErr(e);$("stamp").textContent="مش قادر أقرا الشيت"}finally{$("refresh").disabled=false}}
+$("refresh").addEventListener("click",load);
+$("period").addEventListener("change",render);
+if(window.claude&&window.claude.use){window.claude.use("mcp").then(m=>{MCP=m;load()})}else{load()}
+</script>
+</body>
+</html>
