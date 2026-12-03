@@ -8,6 +8,7 @@ Runs on the 1st of every month, about the month that just ended. Mohamed set thi
 - Columns: A Prospect Name, G Field, H Language, I Status, J First Outreach Date, K Reply Date, L Follow-up 1 Date, M Follow-up 2 Date, N Sent From / Platform, O Country, P Angle Used, Q Offer, T Message #, U Lead Reply At, V Our Response At.
 - Never write to this sheet. Never send, post or DM anyone.
 - Agent specs: `D:\OUTREACH\Mohamed-outreach-system` (read `README.md` and `agents/*/SKILL.md` to suggest system changes).
+- Yassin's weekly reports: `reports/yassin-weekly/*.md` (numbers only) and his PDFs in `D:\OUTREACH` (read locally, never copy names into this repo). When his numbers differ from the sheet, show both and say which rows need updating.
 - Goals: `state/decisions.md` (latest "Sales goals" entry). December 2026: 4 meetings, 1 closed deal, reply rate 25-30%.
 
 ## How to count (same rules as the Sales Numbers page)
@@ -30,6 +31,8 @@ File `reports/monthly/YYYY-MM.md` (the month just ended), in Egyptian Arabic, sh
 4. **اللي حصل:** 3-5 lines from statuses and notes (what moved, what stalled, ghosting after audit, objections).
 5. **محتاج يتحسن:** the 3 biggest problems, each tied to a number above.
 6. **اقتراحات للسيستم (prescriptive):** 3-5 concrete changes to Yassin's system: a segment to stop or push, a message number to retire or reuse, a new agent or a rule in an existing agent (name the file in the repo), a sheet column to fill. Each with why (the number) and what to measure next month. Suggestions only: change nothing.
-7. **بيانات ناقصة:** missing channel, Message #, reply times, angle.
+7. **بيانات ناقصة:** missing channel, Message #, reply times, angle, and the gap between Yassin's weekly reports and the sheet.
+
+This repo is public: no lead names, phone numbers or profile links in the report. Use counts and segments only.
 
 Then commit the file in `D:\Solo Lab OS\ai sales employee` with message "Monthly sales report YYYY-MM" and push. If the sheet cannot be read, write the report with what failed and stop.
