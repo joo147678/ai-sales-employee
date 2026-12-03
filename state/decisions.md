@@ -36,3 +36,11 @@ Write approvals, edits and send confirmations here, or say them in chat. One lin
 
 ## 2026-12-03 — Sales paused (Mohamed)
 "وقف شغل السيلز حاليا بشكل كامل وهقولك هنعمل ايه بالظبط". All sales cloud routines (Pipeline, Sales Desk, Daily Brief, Weekly Report) and laptop sales tasks are disabled. Do not restart any of them until Mohamed says what sales does next.
+
+## 2026-12-03 — Sales goals + tracking columns (Mohamed)
+- Sales now = developing Yassin's outreach system with Claude (repo yassinharby67-gif/Mohamed-outreach-system), not running the old Sales Desk routines (still paused).
+- December goals: 4 meetings, 1 closed deal, reply rate 25-30%.
+- Numbers must be cumulative (running totals), not day by day: sent, reply rate, meetings, deals; split by segment, channel, message number; reply time.
+- Monthly prescriptive report here: what happened, numbers, what to improve, what to add to the system.
+- Mohamed told Claude to add 3 columns to Yassin's CRM tab: T "Message #", U "Lead Reply At", V "Our Response At" (done 3 Dec). Claude reads that sheet; any other write needs Mohamed's OK.
+- Agent 07 (content ideas from the audit for the follow-up) added to Yassin's repo, commit b6ea4f5.
